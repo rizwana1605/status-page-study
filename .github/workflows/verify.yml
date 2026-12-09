@@ -1,0 +1,30 @@
+name: verify
+
+# Manual only. Tests every provider's status feed and probe URLs from GitHub's network, then
+# commits the result (verified flags and a report) to the default branch.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      STUDY_CONTACT: ${{ secrets.STUDY_CONTACT }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Verify providers
+        run: python3 -m scripts.verify_providers --write | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: Commit result
+        run: |
+          git config user.name "study-collector"
+          git config user.email "study-collector@users.noreply.github.com"
+          git add providers.json reports/verify_report.md
+          git diff --cached --quiet && echo "no change" && exit 0
+          git commit -m "Update provider verification"
+          git push

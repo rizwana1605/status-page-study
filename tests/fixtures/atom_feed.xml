@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>Acme status</title>
+  <updated>2026-12-01T10:00:00Z</updated>
+  <entry>
+    <id>tag:acme.example,2026:incident-7</id>
+    <title>Login failures</title>
+    <link href="https://status.acme.example/incidents/7"/>
+    <published>2026-12-01T09:30:00Z</published>
+    <updated>2026-12-01T09:45:00Z</updated>
+    <summary>Some users cannot log in.</summary>
+  </entry>
+</feed>

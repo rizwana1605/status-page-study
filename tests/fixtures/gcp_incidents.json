@@ -1,0 +1,19 @@
+[
+  {
+    "id": "gcp-inc-1",
+    "number": "1234567890",
+    "begin": "2026-12-01T09:00:00+00:00",
+    "created": "2026-12-01T09:20:00+00:00",
+    "end": null,
+    "modified": "2026-12-01T09:40:00+00:00",
+    "external_desc": "Elevated errors in Cloud Storage",
+    "service_key": "storage",
+    "service_name": "Cloud Storage",
+    "severity": "high",
+    "status_impact": "SERVICE_DISRUPTION",
+    "uri": "incidents/gcp-inc-1",
+    "updates": [
+      {"created": "2026-12-01T09:20:00+00:00", "modified": "2026-12-01T09:20:00+00:00", "text": "We are investigating.", "status": "AVAILABLE"}
+    ]
+  }
+]

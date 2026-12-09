@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+  <channel>
+    <title>Acme Service Status</title>
+    <item>
+      <title>Service degradation: Compute (us-east-1)</title>
+      <link>https://status.acme.example/#compute_1</link>
+      <pubDate>Tue, 01 Dec 2026 10:00:00 PST</pubDate>
+      <guid isPermaLink="false">https://status.acme.example/#compute_1_1796000000</guid>
+      <description>We are investigating increased error rates.</description>
+    </item>
+    <item>
+      <title>Informational message: Storage</title>
+      <link>https://status.acme.example/#storage_1</link>
+      <pubDate>Mon, 30 Nov 2026 08:00:00 GMT</pubDate>
+      <guid isPermaLink="false">https://status.acme.example/#storage_1_1795900000</guid>
+      <description>Elevated latency has recovered.</description>
+    </item>
+  </channel>
+</rss>

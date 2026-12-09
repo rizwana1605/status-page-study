@@ -1,0 +1,50 @@
+name: daily
+
+# Once a day: gzip finished days, write the health report, open an issue if collection has gaps.
+on:
+  schedule:
+    - cron: "17 4 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: daily-maintenance
+  cancel-in-progress: false
+
+jobs:
+  daily:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      REPO_URL: https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Prepare data branch
+        run: bash scripts/prepare_data_branch.sh
+
+      - name: Compact finished days
+        run: python3 -m scripts.compact_data --data-dir data-branch
+
+      - name: Health report
+        id: health
+        run: |
+          set +e
+          python3 -m analysis.health_report --data-dir data-branch \
+            --out data-branch/reports/health.md --fail-if-missing-over 0.10 | tee -a "$GITHUB_STEP_SUMMARY"
+          echo "code=${PIPESTATUS[0]}" >> "$GITHUB_OUTPUT"
+
+      - name: Push data
+        run: bash scripts/push_data.sh
+
+      - name: Open an issue if collection has gaps
+        if: steps.health.outputs.code == '3'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh issue create \
+            --title "Collection gap on $(date -u +%F)" \
+            --body "More than 10% of yesterday's expected runs are missing. See reports/health.md on the data branch."
